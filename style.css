@@ -1,0 +1,12 @@
+* {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+button {
+    margin: 10px;
+}
+
+.log-option {
+    display: flex;
+    flex-direction: column;
+}
