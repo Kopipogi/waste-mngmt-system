@@ -19,6 +19,7 @@
                 <a href="dashboard.html">Dashboard</a>
                 <a href="map.html">Map</a>
                 <a href="details.html">Details</a>
+                <a href="pickup.html">Pickup</a>
             </div>
             <div class="header">
                 <div class="menu-icon">
@@ -27,47 +28,113 @@
                     <span></span>
                 </div>
                 <div class="header-title">Dashboard</div>
-                <div class="notification"></div>
+                <div class="notification">
+                    <span class="notification-count">3</span>
+                </div>
+            </div>
+
+            <div id="notification-panel" class="notification-panel">
+                <div class="notification-header">
+                    <h3>Notifications</h3>
+                </div>
+                <div class="notification-list">
+                    <div class="notification-item">
+                        <p>Your pickup for <strong>Residual Bin</strong> is scheduled for tomorrow.</p>
+                        <span>1 hour ago</span>
+                    </div>
+                    <div class="notification-item">
+                        <p><strong>Recyclable Bin</strong> is almost full.</p>
+                        <span>3 hours ago</span>
+                    </div>
+                    <div class="notification-item unread">
+                        <p>A new pickup route has been assigned to you.</p>
+                        <span>1 day ago</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="last-updated">
+                <p>Last updated: <span>Just now</span></p>
             </div>
 
             <h2 class="section-title">Waste Bin Overview</h2>
 
             <div class="bin-card">
-                <div class="bin-info">
-                    <h3>Biodegradable</h3>
-                    <p>Empty</p>
+                <div class="bin-content">
+                    <div class="bin-info">
+                        <h3>Biodegradable</h3>
+                        <p>Empty</p>
+                    </div>
+                    <div class="bin-status-container">
+                        <div class="bin-status status-empty"></div>
+                    </div>
                 </div>
-                <div class="bin-status status-empty"></div>
+                <a href="details.html" class="details-link">View Details</a>
             </div>
 
             <div class="bin-card">
-                <div class="bin-info">
-                    <h3>Recyclable</h3>
-                    <p>Half</p>
+                <div class="bin-content">
+                    <div class="bin-info">
+                        <h3>Recyclable</h3>
+                        <p>Half</p>
+                    </div>
+                    <div class="bin-status-container">
+                        <div class="bin-status status-half"></div>
+                    </div>
                 </div>
-                <div class="bin-status status-half"></div>
+                <a href="details.html" class="details-link">View Details</a>
             </div>
 
             <div class="bin-card">
-                <div class="bin-info">
-                    <h3>Residual</h3>
-                    <p>Full</p>
+                <div class="bin-content">
+                    <div class="bin-info">
+                        <h3>Residual</h3>
+                        <p>Full</p>
+                    </div>
+                    <div class="bin-status-container">
+                        <div class="bin-status status-full"></div>
+                    </div>
                 </div>
-                <div class="bin-status status-full"></div>
+                <a href="pickup.html" class="btn btn-primary">Schedule Pickup</a>
             </div>
 
             <div class="analytics">
                 <h2 class="section-title">Waste Analytics</h2>
-                <div class="chart">
-                    <div class="bar" style="height: 45%;"></div>
-                    <div class="bar" style="height: 60%;"></div>
-                    <div class="bar" style="height: 50%;"></div>
-                    <div class="bar" style="height: 70%;"></div>
-                    <div class="bar" style="height: 85%;"></div>
-                    <div class="bar" style="height: 75%;"></div>
-                    <div class="bar" style="height: 80%;"></div>
+                <div class="chart-container">
+                    <div class="chart">
+                        <div class="bar-container">
+                            <div class="bar" style="height: 45%;"></div>
+                            <p class="bar-label">Mon</p>
+                        </div>
+                        <div class="bar-container">
+                            <div class="bar" style="height: 60%;"></div>
+                            <p class="bar-label">Tue</p>
+                        </div>
+                        <div class="bar-container">
+                            <div class="bar" style="height: 50%;"></div>
+                            <p class="bar-label">Wed</p>
+                        </div>
+                        <div class="bar-container">
+                            <div class="bar" style="height: 70%;"></div>
+                            <p class="bar-label">Thu</p>
+                        </div>
+                        <div class="bar-container">
+                            <div class="bar" style="height: 85%;"></div>
+                            <p class="bar-label">Fri</p>
+                        </div>
+                        <div class="bar-container">
+                            <div class="bar" style="height: 75%;"></div>
+                            <p class="bar-label">Sat</p>
+                        </div>
+                        <div class="bar-container">
+                            <div class="bar" style="height: 80%;"></div>
+                            <p class="bar-label">Sun</p>
+                        </div>
+                    </div>
                 </div>
             </div>
         <script src="menu.js" async defer></script>
+        <script src="animations.js" async defer></script>
+        <script src="notification.js" async defer></script>
     </body>
 </html>

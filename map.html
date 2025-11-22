@@ -11,6 +11,7 @@
         <meta name="description" content="">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <link rel="stylesheet" href="style.css">
+        <script src="https://maps.googleapis.com/maps/api/js?key=YOUR_API_KEY&callback=initMap" async defer></script>
     </head>
     <body>
         <!-- Screen 3: Map -->
@@ -19,6 +20,7 @@
                 <a href="dashboard.html">Dashboard</a>
                 <a href="map.html">Map</a>
                 <a href="details.html">Details</a>
+                <a href="pickup.html">Pickup</a>
             </div>
             <div class="header">
                 <div class="menu-icon">
@@ -27,24 +29,81 @@
                     <span></span>
                 </div>
                 <div class="header-title">Map</div>
-                <div class="notification"></div>
-            </div>
-
-            <div class="map-container">
-                <div class="map-bg"></div>
-                <div class="map-pin pin1"></div>
-                <div class="map-pin pin2"></div>
-                <div class="map-pin pin3"></div>
-                <div class="map-pin pin4"></div>
-                <div class="route-line"></div>
-                <div class="bin-popup">
-                    <h3>Bin #0123</h3>
-                    <p>Full</p>
+                <div class="notification">
+                    <span class="notification-count">3</span>
                 </div>
             </div>
+
+            <div id="notification-panel" class="notification-panel">
+                <div class="notification-header">
+                    <h3>Notifications</h3>
+                </div>
+                <div class="notification-list">
+                    <div class="notification-item">
+                        <p>Your pickup for <strong>Residual Bin</strong> is scheduled for tomorrow.</p>
+                        <span>1 hour ago</span>
+                    </div>
+                    <div class="notification-item">
+                        <p><strong>Recyclable Bin</strong> is almost full.</p>
+                        <span>3 hours ago</span>
+                    </div>
+                    <div class="notification-item unread">
+                        <p>A new pickup route has been assigned to you.</p>
+                        <span>1 day ago</span>
+                    </div>
+                </div>
+            </div>
+
+            <div id="map" class="map-container"></div>
 
             <button class="btn btn-primary">Start Route</button>
         </div>
         <script src="menu.js" async defer></script>
+        <script src="notification.js" async defer></script>
+        <script>
+            function initMap() {
+                const map = new google.maps.Map(document.getElementById("map"), {
+                    zoom: 15,
+                    center: { lat: -34.397, lng: 150.644 },
+                });
+
+                const bins = [
+                    {
+                        id: "#0123",
+                        status: "Full",
+                        position: { lat: -34.397, lng: 150.644 }
+                    },
+                    {
+                        id: "#0124",
+                        status: "Half",
+                        position: { lat: -34.399, lng: 150.646 }
+                    },
+                    {
+                        id: "#0125",
+                        status: "Empty",
+                        position: { lat: -34.395, lng: 150.642 }
+                    }
+                ];
+
+                const infoWindow = new google.maps.InfoWindow();
+
+                bins.forEach(bin => {
+                    const marker = new google.maps.Marker({
+                        position: bin.position,
+                        map: map,
+                        title: `Bin ${bin.id} - ${bin.status}`
+                    });
+
+                    marker.addListener("click", () => {
+                        infoWindow.close();
+                        infoWindow.setContent(`
+                            <h3>Bin ${bin.id}</h3>
+                            <p>Status: ${bin.status}</p>
+                        `);
+                        infoWindow.open(marker.getMap(), marker);
+                    });
+                });
+            }
+        </script>
     </body>
 </html>
